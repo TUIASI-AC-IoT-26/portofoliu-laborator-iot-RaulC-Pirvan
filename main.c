@@ -6,6 +6,9 @@
 #define GPIO_OUTPUT_IO 4
 #define GPIO_OUTPUT_PIN_SEL (1ULL << GPIO_OUTPUT_IO)
 
+#define GPIO_INPUT_IO 2
+#define GPIO_INPUT_PIN_SEL (1ULL << GPIO_INPUT_IO)
+
 void app_main(void)
 {
     gpio_config_t io_conf = {};
@@ -14,6 +17,11 @@ void app_main(void)
     io_conf.pin_bit_mask = GPIO_OUTPUT_PIN_SEL;
     io_conf.pull_down_en = 0;
     io_conf.pull_up_en = 0;
+    gpio_config(&io_conf);
+
+    io_conf.mode = GPIO_MODE_INPUT;
+    io_conf.pin_bit_mask = GPIO_INPUT_PIN_SEL;
+    io_conf.pull_up_en = 1;
     gpio_config(&io_conf);
 
     int counter = 0;
@@ -43,6 +51,11 @@ void app_main(void)
             printf("Turning the LED off for 750ms...");
             vTaskDelay(750 / portTICK_PERIOD_MS);
             gpio_set_level(GPIO_OUTPUT_IO, 1);
+        }
+
+        if (!gpio_get_level(GPIO_INPUT_IO))
+        {
+            printf("\nButton pressed...\n");
         }
     }
 }
