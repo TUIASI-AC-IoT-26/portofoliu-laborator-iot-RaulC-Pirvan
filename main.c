@@ -27,28 +27,28 @@ void app_main(void)
     int counter = 0;
     while (1)
     {
-        printf("\tcounter: %d\n", counter++);
+        printf("counter: %d\n", counter++);
         if (counter % 4 == 0)
         {
-            printf("Turning the LED on for 1s...");
+            printf("Turning the LED on for 1s...\t\t");
             vTaskDelay(1000 / portTICK_PERIOD_MS);
             gpio_set_level(GPIO_OUTPUT_IO, 0);
         }
         else if (counter % 4 == 1)
         {
-            printf("Turning the LED off for 500ms...");
+            printf("Turning the LED off for 500ms...\t");
             vTaskDelay(500 / portTICK_PERIOD_MS);
             gpio_set_level(GPIO_OUTPUT_IO, 1);
         }
         else if (counter % 4 == 2)
         {
-            printf("Turning the LED on for 250ms...");
+            printf("Turning the LED on for 250ms...\t\t");
             vTaskDelay(250 / portTICK_PERIOD_MS);
             gpio_set_level(GPIO_OUTPUT_IO, 0);
         }
         else if (counter % 4 == 3)
         {
-            printf("Turning the LED off for 750ms...");
+            printf("Turning the LED off for 750ms...\t");
             vTaskDelay(750 / portTICK_PERIOD_MS);
             gpio_set_level(GPIO_OUTPUT_IO, 1);
         }
