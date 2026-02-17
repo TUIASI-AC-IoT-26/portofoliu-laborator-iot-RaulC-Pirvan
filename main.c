@@ -9,6 +9,18 @@
 #define GPIO_INPUT_IO 2
 #define GPIO_INPUT_PIN_SEL (1ULL << GPIO_INPUT_IO)
 
+void vButtonTask(void *pvParameters)
+{
+    while (1)
+    {
+        if (!gpio_get_level(GPIO_INPUT_IO))
+        {
+            vTaskDelay(50 / portTICK_PERIOD_MS);
+            printf("Button pressed...\n");
+        }
+    }
+}
+
 void app_main(void)
 {
     gpio_config_t io_conf = {};
@@ -23,6 +35,8 @@ void app_main(void)
     io_conf.pin_bit_mask = GPIO_INPUT_PIN_SEL;
     io_conf.pull_up_en = 1;
     gpio_config(&io_conf);
+
+    xTaskCreate(vButtonTask, "BT", 1024, NULL, tskIDLE_PRIORITY, NULL);
 
     int counter = 0;
     while (1)
@@ -53,9 +67,6 @@ void app_main(void)
             gpio_set_level(GPIO_OUTPUT_IO, 1);
         }
 
-        if (!gpio_get_level(GPIO_INPUT_IO))
-        {
-            printf("\nButton pressed...\n");
-        }
+
     }
 }
