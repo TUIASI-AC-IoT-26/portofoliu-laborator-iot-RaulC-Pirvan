@@ -1,0 +1,4 @@
+sensor_id=sensor1
+sensor_type=temperature
+scale=fahrenheit
+interval=5000ms
